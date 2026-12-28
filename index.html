@@ -551,7 +551,7 @@ body:not(.theme-original) .badge.b-new:hover {
 // Cache-Bereinigung ohne aggressive Storage-Resets
 // WICHTIG: Dieser String muss bei JEDER deploy-relevanten Änderung an dieser Datei
 // von Hand hochgezählt werden – er ist die einzige Grundlage für den Update-Check unten.
-const WAX_BUILD = '20260906-bericht-ytd-paste-fix';
+const WAX_BUILD = '20261228-ohne-headlines';
 try {
   sessionStorage.setItem('wax_build_seen', WAX_BUILD);
 } catch(e) {}
@@ -943,134 +943,6 @@ body.theme-classic .neg, body.theme-classic .kpi-v.neg, body.theme-classic .benc
 .dc-card:hover{border-color:var(--wax-accent)}
 .overview-depot-link{cursor:pointer;transition:border-color .15s, transform .15s, background .15s}
 .overview-depot-link:hover{border-color:var(--wax-accent)!important}
-/* Headlines-Teaser: 1:1-Ausschnitt aus dem Masthead der Unterseite headlines.html,
-   bewusst immer in deren Ivory/Navy/Orange-Optik statt im WAX-Theme des Tabs. */
-.headlines-teaser{display:block;background:#F5F1E8;border:2.5px solid #C8632A;border-radius:14px;padding:22px 26px 16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;margin-bottom:24px;box-shadow:0 2px 10px rgba(200,99,42,.12)}
-.headlines-teaser:hover{transform:translateY(-2px);border-color:#A84E1E;box-shadow:0 10px 26px rgba(200,99,42,.28)}
-.headlines-teaser-name{text-align:center;font-family:Georgia,"Iowan Old Style","Times New Roman",Times,serif;font-weight:700;font-size:30px;letter-spacing:.01em;color:#14253F}
-.headlines-teaser-name .dot{color:#C8632A;padding:0 8px}
-.headlines-teaser-tag{text-align:center;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#6B6255;margin:4px 0 14px}
-.headlines-teaser-dateline{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #14253F;padding-top:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;font-size:11px;color:#6B6255}
-.headlines-teaser-dateline span:first-child{font-weight:700;color:#14253F}
-.headlines-teaser-dateline .mid{font-style:italic;font-family:Georgia,"Iowan Old Style","Times New Roman",Times,serif}
-.headlines-teaser-dateline span:last-child{font-weight:700;color:#C8632A}
-@media(max-width:600px){.headlines-teaser-dateline{flex-wrap:wrap;justify-content:center;text-align:center}.headlines-teaser-dateline .mid{order:3;flex:0 0 100%;margin-top:4px}}
-/* Headlines-Zeile: Original-Aufteilung 2/3 Teaser : 1/3 Player, Original-Höhe (unverändert seit
-   vor dem Player-Redesign 2026-07-14) — nur der Trackpit-Inhalt der rechten Box wurde neu gestaltet. */
-.headlines-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;align-items:stretch}
-.headlines-row .headlines-teaser{grid-column:1/2;margin-bottom:0;padding:18px 20px 18px;display:flex;flex-direction:column;justify-content:space-between}
-.headlines-row .headlines-teaser-name{font-size:25px}
-.headlines-row .headlines-teaser-tag{margin:4px 0 0}
-.headlines-row .headlines-teaser-dateline{flex-wrap:wrap;justify-content:center;text-align:center;gap:6px 10px;border-top:0;padding-top:0}
-.headlines-row .headlines-teaser-dateline::before{content:"";order:2;flex:0 0 74%;height:1px;background:#14253F;margin:3px 0 5px}
-.headlines-row .headlines-teaser-dateline .mid{order:3;flex:0 0 100%;margin-top:0}
-.headlines-row .wx-box--dark{grid-column:3/4;margin-bottom:0}
-@media(max-width:760px){.headlines-row{grid-template-columns:1fr}.headlines-row .headline-podcast,.headlines-row .headlines-teaser,.headlines-row .wx-box--dark{grid-column:1/-1}}
-
-/* Deep-Dive-Podcast: eigene Farbe, aber mit denselben Navy-/Ivory-/Orange-Ankern wie Headlines. */
-.headline-podcast{grid-column:2/3;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1.5px solid rgba(20,37,63,.42);border-radius:14px;background:linear-gradient(135deg,#E4EEF0 0%,#D7E4E8 56%,#F2E7D8 100%);color:#14253F;padding:16px 16px 14px;box-shadow:0 2px 10px rgba(20,37,63,.10);overflow:hidden}
-.headline-podcast-kicker{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#C8632A}
-.headline-podcast-title{font-family:Georgia,"Iowan Old Style","Times New Roman",Times,serif;font-size:18px;font-weight:700;line-height:1.1;color:#14253F;margin-top:4px}
-.headline-podcast-copy{font-size:12px;line-height:1.35;color:#4E6070;margin-top:9px;max-width:29em}
-.headline-podcast audio{width:100%;height:34px;display:block;accent-color:#C8632A}
-
-/* Anspieltipp-Player. Höhe der Box entspricht exakt der Teaser-Höhe (Grid-Stretch, wie im Original).
-   2026-07-14 Redesign v5: Box ist eine ZEILE aus zwei Spalten. Linke Spalte (.wx-box-left):
-   Kopfzeile oben und "hitjourney.com"-Link unten haben JEWEILS 16px Abstand zum Box-Rand (exakt
-   symmetrisch), die mittlere Zeile (Play-Button+Titel/Interpret+Würfel+roter Button) füllt den
-   Rest und zentriert ihren Inhalt vertikal exakt dazwischen. Würfel und roter Signature-Button
-   sitzen NICHT mehr auf dem Deck (dort waren sie bei Miniaturgröße zu klein zum Treffen), sondern
-   als eigenständige, klar größere Icons in dieser Zeile direkt neben dem Titel/Interpret-Text —
-   Anordnung 1:1 nach Nutzer-Vorgabe/Mockup. Rechte Spalte (.wx-deck-col): das reine Deck
-   (Cover+Tonarm, ohne Buttons), mittig mit Luft nach allen Seiten in seinem Bereich platziert.
-   Tonarm-Bewegung ist jetzt 1:1 aus dem hitjourney-Player übernommen (siehe JS weiter unten):
-   kontinuierliche Rotation von -9.5° (Start/außen) bis 29° (innen) über die Songdauer, 2 Sekunden
-   vor Songende sanfte Rückkehr zur Startposition. */
-.wx-box--dark{display:flex;flex-direction:column;border:1.5px solid #14253F;border-radius:14px;background:#14253F;color:#F5F1E8;overflow:hidden}
-.wx-box-left{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;position:relative}
-.wx-box--dark .wx-box-head{background:#14253F;color:#F5F1E8;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 77px 8px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;flex:none}
-.wx-anspiel{flex:1 1 auto;display:flex;align-items:center;gap:0;padding:16px 77px 16px 16px;min-height:87px}
-.wx-play-btn{width:40px;height:40px;border-radius:50%;background:#C8632A;border:0;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.wx-play-btn:active{transform:scale(.92)}
-.wx-play-btn svg{width:20px;height:20px;color:#14253F}
-.wx-play-btn .icon-pause{display:none}
-.wx-play-btn.is-playing .icon-play{display:none}
-.wx-play-btn.is-playing .icon-pause{display:block}
-.wx-play-btn{margin-right:16px}
-.wx-anspiel-txt{flex:1 1 auto;width:auto;min-width:0;font-size:12.5px;line-height:1.4;color:#CBD3E0}
-.wx-anspiel-txt b{display:block;color:#fff;font-family:Georgia,"Iowan Old Style","Times New Roman",Times,serif;font-size:15px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wx-anspiel-txt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Würfel (Random) + roter Signature-Button — jetzt eigenständig in der Zeile, nicht mehr auf dem Deck */
-.wx-random-btn{position:absolute;right:16px;top:13.93px;width:49px;height:49px;flex:none;border:0;padding:0;cursor:pointer;background:transparent;overflow:visible;align-self:auto;margin:0;z-index:5}
-.wx-random-btn img{width:100%;height:100%;display:block}
-.wx-random-btn:active{transform:scale(.92)}
-.wx-deck-red-btn{position:absolute;right:25.5px;bottom:22.5px;width:30px;height:30px;flex:none;border:0;border-radius:50%;background:#C90019;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 2px 6px rgba(0,0,0,.4);align-self:auto;margin:0;z-index:5}
-.wx-deck-red-btn:active{transform:scale(.92)}
-.wx-anspiel-link{display:block;padding:0 77px 20px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9FD8EA;text-decoration:none;flex:none}
-.wx-anspiel-link:hover{text-decoration:underline}
-/* Deck-Spalte: reines Deck (keine Buttons mehr drauf), mittig mit Luft nach allen Seiten. */
-.wx-deck-col{display:none}
-.wx-deck-mini{position:relative;height:100%;aspect-ratio:1/1;border:2px solid #83ABD0;border-radius:8px;background:#000;overflow:hidden;cursor:pointer}
-.wx-deck-cover-wrap{position:absolute;left:7.6%;top:8.4%;width:74.8%;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:2;background:#000}
-.wx-deck-cover-inner{width:100%;height:100%;position:relative;transform-origin:50% 50%}
-.wx-deck-mini.is-playing .wx-deck-cover-inner{animation:wxDeckSpin 3.7s linear infinite}
-@keyframes wxDeckSpin{to{transform:rotate(360deg)}}
-.wx-deck-cover-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;opacity:0;transition:opacity .2s;filter:brightness(1.10) contrast(1.14) saturate(1.12)}
-.wx-deck-cover-img.loaded{opacity:1}
-.wx-deck-cover-ph{position:absolute;inset:0;border-radius:50%;background:#000}
-.wx-deck-center-pin{position:absolute;left:45%;top:45.8%;width:3.2%;aspect-ratio:1;border-radius:50%;background:#f3f3f3;transform:translate(-50%,-50%);z-index:6;pointer-events:none}
-/* Tonarm-Rotation wird jetzt per JS ueber --arm-rot fortlaufend nach Songfortschritt gesetzt
-   (1:1 aus hitjourney uebernommen), nicht mehr per einfachem is-playing-Toggle. */
-.wx-deck-tonearm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;pointer-events:none;opacity:1;transform-origin:79.6% 24.1%;transform:rotate(var(--arm-rot,-9.5deg));transition:transform .28s linear;will-change:transform}
-.wx-deck-mini:not(.is-playing) .wx-deck-tonearm{transition:transform .45s ease}
-.wx-deck-mini.arm-returning .wx-deck-tonearm{transition:transform 1.4s ease!important}
-/* Cover/Lyrics-Betrachter, öffnet sich per rotem Deck-Button (gleiche Funktion wie bei hitjourney) */
-.wx-deck-viewer{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,20,32,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
-.wx-deck-viewer.active{display:flex}
-.wx-deck-viewer img{max-width:min(88vw,72vh);max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.7);background:#050505}
-.wx-deck-viewer-label{position:absolute;left:0;right:0;top:24px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(159,216,234,.75);pointer-events:none}
-
-/* ---- Schlichter Player (Desktop + iPad + iPhone) -----------------------------------------
-   2026-07-26: Der Plattenspieler ist auch auf dem Desktop ausgeblendet. Die Box nutzt jetzt
-   überall die auf dem iPad bewährte Spaltenform: Kopfzeile, Zeile mit Play-Button + Titel,
-   hitjourney-Link, dazu Würfel und roter Cover/Lyrics-Button rechts verankert.
-   Abgegrenzt per Touch-Erkennung statt per Breite: eine reine max-width-Regel würde sonst auch
-   Desktop-Fenster und Laptops unter ~1400px treffen und ihnen das Deck wegnehmen. Die Klasse
-   .wx-player-simple setzt das kurze Skript direkt unter diesem Stylesheet (iPadOS Safari läuft
-   per Default im "Desktop-Website"-Modus, deshalb dort zusätzlich navigator.maxTouchPoints).
-
-   2026-07-16 Feintuning nach Test auf echtem Gerät: Würfel 49px (+75%), roter Button 30px (+50%).
-   Beide sind aus dem Flex-Fluss genommen und absolut in .wx-box-left verankert, weil sie jetzt
-   ZEILEN ÜBERSPANNEN: der Würfel reicht hoch bis neben die Kopfzeile, der rote Button runter bis
-   neben "hitjourney.com" — im Fluss wäre das nicht darstellbar. Die festen px-Werte stammen aus
-   am Gerät gemessenen Bezugspunkten (Baselines per 0x0-Inline-Block, Cap-Höhe per Canvas-Metrik)
-   und sind auf iPhone wie iPad identisch, weil .wx-box-left immer 149,5px hoch ist:
-     Würfel  top:13.93px  -> Mitte 38,43px = exakt mittig zwischen Baseline der Kopfzeile (19px)
-                             und Oberkante der Songtitel-Grossbuchstaben (57,86px). Bezug ist
-                             bewusst die Cap-Höhe der SCHRIFT (Canvas-Metrik von "H"), nicht die
-                             des konkreten Titels — sonst hinge die Sollposition davon ab, ob der
-                             gerade laufende Song Ober-/Unterlängen im Titel hat.
-     Rot     bottom:22.5px -> Unterkante = Baseline von "hitjourney.com" (127px von oben)
-   Der Würfel ist oben (an der Kopfzeile) verankert, der rote Button unten (am Link) — beide also
-   an dem Element, auf das sie sich ausrichten sollen. Rechts sind sie zueinander zentriert
-   (16px Rand + (49-30)/2 = 25,5px). Das padding-right von 77px (16 + 49 Würfel + 12 Luft) hält
-   Kopfzeile, Songtitel und Link aus der Button-Spalte heraus, da diese keinen Fluss-Platz mehr
-   belegt. */
-.wx-player-simple .wx-box--dark{flex-direction:column}
-.wx-player-simple .wx-box-left{flex:1 1 auto;position:relative}
-.wx-player-simple .wx-box--dark .wx-box-head{padding:8px 77px 8px 16px}
-/* min-height hält die Zeile auf der Höhe, die vorher die Button-Spalte im Fluss erzeugt hat
-   (Box bleibt damit unverändert 152,5px hoch). Ohne sie schrumpft die Box auf 135px, sobald die
-   Buttons absolut positioniert sind — und zwar NUR auf dem iPhone: auf dem iPad zieht der
-   Grid-Stretch die Box wieder auf Teaser-Höhe. Der Songtitel läge dann auf beiden Geräten
-   unterschiedlich hoch und die festen Anker-Werte unten könnten nicht für beide stimmen. */
-.wx-player-simple .wx-anspiel{gap:0;padding:16px 77px 16px 16px;min-height:87px}
-.wx-player-simple .wx-play-btn{margin-right:16px}
-.wx-player-simple .wx-anspiel-txt{flex:1 1 auto;width:auto}
-.wx-player-simple .wx-deck-col{display:none}
-.wx-player-simple .wx-anspiel-link{padding:0 77px 20px 16px}
-.wx-player-simple .wx-random-btn{position:absolute;right:16px;top:13.93px;width:49px;height:49px;margin:0;align-self:auto}
-.wx-player-simple .wx-deck-red-btn{position:absolute;right:25.5px;bottom:22.5px;width:30px;height:30px;margin:0;align-self:auto}
 .overview-depot-link:focus-visible{outline:2px solid var(--wax-accent);outline-offset:3px}
 .dc-grid{display:grid;grid-template-columns:2.2fr 0.95fr 1.2fr 1fr 1.25fr;gap:0;align-items:stretch}
 .dc-grid.dc-grid4{grid-template-columns:2.4fr 1.3fr 1.1fr 1.35fr}
@@ -1235,28 +1107,6 @@ body.theme-classic .dc-mini-kpi.deviation .dc-kpi-line.total strong{color:#16232
 .dhc-ylab,.dhc-xlab{fill:var(--wax-muted);font-size:10px;font-family:inherit}
 .dh-chart-empty{color:var(--wax-muted);font-size:13px;text-align:center}
 </style>
-<script>
-/* Songwriter's-Picks-Player: entscheidet zwischen Plattenspieler (Desktop) und schlichtem
-   Player (iPad/iPhone, beide Orientierungen — siehe .wx-player-simple im Stylesheet oben).
-   Läuft bewusst im <head> vor dem ersten Rendern, damit auf dem iPad nicht kurz das Deck
-   aufblitzt. hover/pointer decken normale Touch-Browser ab; maxTouchPoints ist der Fallback
-   für iPadOS Safari im "Desktop-Website"-Modus (Default auf dem iPad), der sich in den
-   Media Queries wie ein Desktop ausgeben kann. Die Breitenprüfung fängt zusätzlich sehr
-   schmale Desktop-Fenster ab, in denen das Deck ebenfalls keinen Platz hätte. */
-(function(){
-  function sync(){
-    var mq = window.matchMedia || null;
-    var touch = (mq && (matchMedia('(hover:none)').matches || matchMedia('(pointer:coarse)').matches))
-             || navigator.maxTouchPoints > 0
-             || 'ontouchstart' in window;
-    var narrow = window.innerWidth <= 820;
-    document.documentElement.classList.toggle('wx-player-simple', !!(touch || narrow));
-  }
-  sync();
-  window.addEventListener('resize', sync);
-  window.addEventListener('orientationchange', sync);
-})();
-</script>
 </head>
 <body spellcheck="false" class="theme-modern">
 <script>
@@ -1318,7 +1168,6 @@ body.theme-classic .dc-mini-kpi.deviation .dc-kpi-line.total strong{color:#16232
   <button class="nav-btn active" onclick="showTab('uebersicht')" id="tab-uebersicht">▣ Übersicht</button>
   <button class="nav-btn" onclick="showTab('depots')" id="tab-depots">◎ Einzeldepots</button>
   <button class="nav-btn" onclick="showTab('investments')" id="tab-investments">◈ Investments</button>
-  <a class="nav-btn" href="headlines.html" id="tab-headlines">▤ Headlines</a>
   <button class="nav-btn" onclick="showTab('kapital')" id="tab-kapital">⊕ Kapital & Performance</button>
   <button class="nav-btn" onclick="showTab('log')" id="tab-log">≡ Transaktionen</button>
   <button class="nav-btn" onclick="showTab('pflege')" id="tab-pflege" style="color:var(--wax-accent)">✎ Pflege</button>
@@ -1336,73 +1185,17 @@ body.theme-classic .dc-mini-kpi.deviation .dc-kpi-line.total strong{color:#16232
   <div id="overviewHeroMount" style="margin-top:4px"></div>
   <div class="dc-group"><span class="sec-n">2 ·</span> Ranking — aktuell &amp; Alltime</div>
   <div id="overviewRankMount" class="dc-wrap"></div>
-  <div class="dc-group"><span class="sec-n">3 ·</span> Headlines</div>
-  <div class="headlines-row">
-    <a class="headlines-teaser" href="headlines.html" title="Zu Folio.Today">
-      <div class="headlines-teaser-name">FOLIO<span class="dot">·</span>TODAY</div>
-      <div class="headlines-teaser-tag">Das tägliche Briefing</div>
-      <div class="headlines-teaser-dateline">
-        <span id="headlinesTeaserDate"></span>
-        <span class="mid">Sorgfältig kuratiert</span>
-        <span id="headlinesTeaserEdition"></span>
-      </div>
-    </a>
-    <section class="headline-podcast" aria-label="Folio.wax Headlines Deep Dive">
-      <div>
-        <div class="headline-podcast-kicker">Deep Dive</div>
-        <div class="headline-podcast-title">Folio.today</div>
-        <div class="headline-podcast-copy">Ein Blick in den Maschinenraum.</div>
-      </div>
-      <audio controls preload="metadata">
-        <source src="https://hitjourney.s3.eu-west-1.amazonaws.com/songs/folio-today-deep-dive.m4a" type="audio/mp4">
-        Dein Browser kann diesen Podcast nicht direkt abspielen.
-      </audio>
-    </section>
-    <div class="wx-box--dark">
-      <div class="wx-box-left">
-        <div class="wx-box-head">Songwriter's Picks</div>
-        <div class="wx-anspiel">
-          <button class="wx-play-btn" id="anspielPlayBtn" type="button" aria-label="Abspielen/Pause" title="Abspielen/Pause">
-            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.2-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5Z" fill="currentColor"/>
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="6.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/>
-              <rect x="13.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/>
-            </svg>
-          </button>
-          <div class="wx-anspiel-txt"><b id="anspielTitle">—</b><span id="anspielArtist"></span></div>
-          <button class="wx-random-btn" id="anspielRandomBtn" type="button" aria-label="Zufälligen Song abspielen" title="Zufälligen Song abspielen">
-            <img src="Random.png" alt="" draggable="false">
-          </button>
-          <button class="wx-deck-red-btn" id="anspielDeckSignatureBtn" type="button" aria-label="Cover und Lyrics anzeigen" title="Cover und Lyrics"></button>
-        </div>
-        <a class="wx-anspiel-link" href="https://hitjourney.com" target="_blank" rel="noopener">hitjourney.com</a>
-      </div>
-      <div class="wx-deck-col">
-        <div class="wx-deck-mini" id="anspielDeckMini">
-          <div class="wx-deck-cover-wrap"><div class="wx-deck-cover-inner"><div class="wx-deck-cover-ph"></div><img class="wx-deck-cover-img" id="anspielDeckCover" src="" alt=""/></div></div>
-          <img class="wx-deck-tonearm" id="anspielDeckTonearm" src="tonearm.png" alt=""/>
-          <span class="wx-deck-center-pin" aria-hidden="true"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wx-deck-viewer" id="wxDeckViewer" aria-hidden="true">
-    <div class="wx-deck-viewer-label" id="wxDeckViewerLabel">Cover</div>
-    <img alt="" id="wxDeckViewerImg" src=""/>
-  </div>
-  <div class="sec-t" style="margin-top:24px"><span class="sec-n">4 ·</span> <span id="benchTitle">Benchmarks YTD</span></div>
+  <div class="sec-t" style="margin-top:24px"><span class="sec-n">3 ·</span> <span id="benchTitle">Benchmarks YTD</span></div>
   <div class="bk-grid" id="bkGrid"></div>
-  <div class="sec-t"><span class="sec-n">5 ·</span> Depotstruktur — Kategorien · Länder · Börsen</div>
+  <div class="sec-t"><span class="sec-n">4 ·</span> Depotstruktur — Kategorien · Länder · Börsen</div>
   <div id="overviewStructure"></div>
-  <div class="sec-t"><span class="sec-n">6 ·</span> Top Holdings (aktuell)</div>
+  <div class="sec-t"><span class="sec-n">5 ·</span> Top Holdings (aktuell)</div>
   <div class="tw"><table>
     <thead><tr><th>Rang</th><th>Titel</th><th>WKN</th><th>Wert (€)</th><th>Anteil</th><th>Kumuliert</th></tr></thead>
     <tbody id="topHoldingsBody"></tbody>
   </table></div>
 
-  <div class="sec-t" style="margin-top:24px"><span class="sec-n">7 ·</span> Spielregeln WAX 2026</div>
+  <div class="sec-t" style="margin-top:24px"><span class="sec-n">6 ·</span> Spielregeln WAX 2026</div>
   <div class="tw rules-box">
     <div class="rules-title">WAX-Spielregeln 2026</div>
     <div class="rules-columns">
@@ -4227,26 +4020,6 @@ function applyOverviewModeLabels() {
   // Heute UND YTD gleichzeitig, eine Umschaltung der Überschrift ist nicht mehr nötig.
 }
 
-// Headlines-Teaser (Übersicht, Abschnitt 3): zeigt Datum/Ausgabennummer der
-// separaten Unterseite headlines.html immer aktuell — Nr. = Tag des Jahres,
-// Suffix -1 ab 6 Uhr morgens, -2 ab 18 Uhr abends (bzw. -2 vor 6 Uhr = Vortag).
-function renderHeadlinesTeaser(){
-  const dateEl = document.getElementById('headlinesTeaserDate');
-  const edEl = document.getElementById('headlinesTeaserEdition');
-  if(!dateEl || !edEl) return;
-  const now = new Date();
-  dateEl.textContent = new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
-  const hour = now.getHours();
-  const ref = new Date(now);
-  let suffix;
-  if(hour < 6){ ref.setDate(ref.getDate()-1); suffix = 2; }
-  else if(hour < 18){ suffix = 1; }
-  else { suffix = 2; }
-  const startOfYear = new Date(ref.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((ref - startOfYear) / 86400000);
-  edEl.textContent = 'Ausgabe Nr. ' + dayOfYear + '-' + suffix;
-}
-
 function renderUebersicht() {
   applyOverviewModeLabels();
   // Gesamtwert oben: reale WAX-Sicht = aktuelle Wertpapierwerte aller Matadore + echter Comdirect-Cash.
@@ -4343,7 +4116,6 @@ function renderUebersicht() {
   </div>`;
   const heroMount = document.getElementById('overviewHeroMount');
   if (heroMount) heroMount.innerHTML = hero;
-  renderHeadlinesTeaser();
 
   // === Ranking-Zeilen (verschlankt, Look der Aktiven Positionen, 7 Spalten) ===
   // YTD + Heute dauerhaft sichtbar; Perf. p.a. (groß) mit Gewinn Alltime (klein) zusammengeführt.
@@ -9277,311 +9049,6 @@ body.theme-classic .statusbar{
 })();
 </script>
 
-<!-- Anspieltipp-Player (1:1 aus headlines.html) — Wiedergabe wird über localStorage geteilt,
-     damit ein auf Home oder in den Headlines gestarteter Song beim Wechseln zwischen beiden
-     Seiten einfach weiterläuft, statt neu zu starten. -->
-<script>
-(function(){
-  const HJ_SB_URL = 'https://ywfpzdniicfrhnrvfqfe.supabase.co';
-  const HJ_SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3ZnB6ZG5paWNmcmhucnZmcWZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0Mjc4ODcsImV4cCI6MjA5MTAwMzg4N30.St-f48-kfbmlN_QlAKtv-JbbLQYu5IaPmiPO7pyYQ9A';
-  const HJ_STATE_KEY = 'folioHitjourneyState';
-  const HJ_HANDOFF_KEY = 'folioHitjourneyHandoff';
-  const HJ_OWNER_KEY = 'folioHitjourneyOwner';
-  const HJ_PAGE_ID = 'hj-' + Date.now() + '-' + Math.random().toString(36).slice(2);
-  let songs = [], idx = -1, audio = null, loaded = false;
-  let passiveMirror = false;
-
-  // Autoplay darf nur nach einem frischen Klick-Wechsel Home <-> Headlines passieren.
-  // Ein harter Reload oder neuer App-Start zeigt hoechstens den letzten Titel, spielt aber nie selbst los.
-  function markOwner(){
-    try{ localStorage.setItem(HJ_OWNER_KEY, JSON.stringify({ id: HJ_PAGE_ID, ts: Date.now() })); }catch(e){}
-  }
-  function clearOwner(){
-    try{
-      const raw = localStorage.getItem(HJ_OWNER_KEY);
-      const owner = raw ? JSON.parse(raw) : null;
-      if(owner && owner.id === HJ_PAGE_ID) localStorage.removeItem(HJ_OWNER_KEY);
-    }catch(e){}
-  }
-  function otherPageIsPlaying(){
-    try{
-      const raw = localStorage.getItem(HJ_OWNER_KEY);
-      const owner = raw ? JSON.parse(raw) : null;
-      return !!(owner && owner.id && owner.id !== HJ_PAGE_ID && Date.now() - Number(owner.ts || 0) < 8000);
-    }catch(e){ return false; }
-  }
-  setInterval(function(){ if(audio && !audio.paused) markOwner(); }, 3000);
-  function writeHandoff(){
-    if(idx < 0 || !songs.length || !audio || audio.paused) return;
-    try{
-      localStorage.setItem(HJ_HANDOFF_KEY, JSON.stringify({
-        slug: songs[idx].slug,
-        currentTime: audio.currentTime || 0,
-        ts: Date.now()
-      }));
-    }catch(e){}
-  }
-
-  let currentSong = null;
-  function showSong(song){
-    currentSong = song;
-    const t = document.getElementById('anspielTitle');
-    const a = document.getElementById('anspielArtist');
-    if(t) t.textContent = song.title || '—';
-    if(a) a.textContent = song.artist || '';
-    const cover = document.getElementById('anspielDeckCover');
-    if(cover){
-      cover.classList.remove('loaded');
-      if(song.cover_url){ cover.src = song.cover_url; cover.onload = () => cover.classList.add('loaded'); }
-      else cover.removeAttribute('src');
-    }
-  }
-  function setPlayIcon(playing){
-    const btn = document.getElementById('anspielPlayBtn');
-    if(btn) btn.classList.toggle('is-playing', playing);
-    const deck = document.getElementById('anspielDeckMini');
-    if(deck) deck.classList.toggle('is-playing', playing);
-  }
-  // Tonarm-Bewegung 1:1 aus dem hitjourney-Player (Album-/DJ-Deck) uebernommen: kontinuierliche
-  // Rotation von aussen (Start) nach innen (Songende) ueber die gesamte Spieldauer, 2 Sekunden vor
-  // Songende sanfte Rueckkehr zur Startposition. Laeuft unabhaengig vom Play/Pause-Status (Position
-  // spiegelt immer den aktuellen Songfortschritt), nur die Cover-Rotation ist an is-playing gekoppelt.
-  const ARM_START_DEG = -9.5;
-  const ARM_END_DEG = 29.0;
-  const ARM_RETURN_SECS = 2;
-  let armReturning = false;
-  function setArmRot(deg){
-    const deck = document.getElementById('anspielDeckMini');
-    const arm = document.getElementById('anspielDeckTonearm');
-    if(deck) deck.style.setProperty('--arm-rot', deg + 'deg');
-    if(arm) arm.style.transform = 'rotate(' + deg + 'deg)';
-  }
-  function updateTonearm(){
-    const deck = document.getElementById('anspielDeckMini');
-    if(!deck || !audio || !audio.duration || !isFinite(audio.duration) || !isFinite(audio.currentTime)) return;
-    const remain = audio.duration - audio.currentTime;
-    if(remain <= ARM_RETURN_SECS){
-      if(!armReturning){ armReturning = true; deck.classList.add('arm-returning'); setArmRot(ARM_START_DEG); }
-      return;
-    }
-    if(armReturning){ armReturning = false; deck.classList.remove('arm-returning'); }
-    const innerDur = Math.max(audio.duration - ARM_RETURN_SECS, 0.001);
-    const p = Math.max(0, Math.min(audio.currentTime / innerDur, 1));
-    setArmRot((ARM_START_DEG + (ARM_END_DEG - ARM_START_DEG) * p).toFixed(3));
-  }
-  setInterval(updateTonearm, 300);
-  function saveState(){
-    if(idx < 0 || !songs.length) return;
-    if(passiveMirror && (!audio || audio.paused)) return;
-    try{
-      localStorage.setItem(HJ_STATE_KEY, JSON.stringify({
-        slug: songs[idx].slug,
-        currentTime: audio ? audio.currentTime : 0,
-        paused: audio ? audio.paused : true,
-        ts: Date.now()
-      }));
-    }catch(e){}
-  }
-  let __lastSave = 0;
-  function saveStateThrottled(){
-    const now = Date.now();
-    if(now - __lastSave > 3000){ __lastSave = now; saveState(); }
-  }
-  function ensureAudio(){
-    if(audio) return audio;
-    audio = new Audio();
-    audio.addEventListener('play', () => { passiveMirror = false; markOwner(); setPlayIcon(true); saveState(); });
-    audio.addEventListener('pause', () => { setPlayIcon(false); clearOwner(); saveState(); });
-    audio.addEventListener('timeupdate', saveStateThrottled);
-    // Nach Songende laeuft die Playlist automatisch in Zufallswiedergabe weiter.
-    audio.addEventListener('ended', () => playRandom());
-    return audio;
-  }
-  // iOS/Safari blockiert programmatisches play() nach einer Seitennavigation (kein
-  // synchroner User-Gesture-Kontext mehr) — au.play() liefert dann eine rejected Promise.
-  // Fallback: beim naechsten Tap/Klick/Tastendruck irgendwo auf der Seite automatisch
-  // fortsetzen, statt dass der Nutzer gezielt den Play-Button treffen muss.
-  function tryResumePlay(au){
-    const p = au.play();
-    if(p && p.catch){
-      p.catch(() => {
-        let done = false;
-        const events = ['touchend','click','keydown'];
-        // Wenn der naechste Tap gezielt der Play-/Zufalls-Button ist, soll togglePlayPause()
-        // ihn allein steuern (sonst Race: dieser Fallback startet die Wiedergabe, und der
-        // Button-eigene Klick-Handler pausiert sie im selben Zug wieder, weil au.paused
-        // durch den Fallback bereits synchron auf false gesprungen ist).
-        const resume = (e) => {
-          if(done || !au.paused) return;
-          if(e && e.target && e.target.closest && e.target.closest('#anspielPlayBtn,#anspielRandomBtn')) return;
-          done = true;
-          events.forEach(ev => document.removeEventListener(ev, resume));
-          au.play().catch(()=>{});
-        };
-        events.forEach(ev => document.addEventListener(ev, resume, { passive:true }));
-      });
-    }
-  }
-  function playSong(song){
-    showSong(song);
-    const au = ensureAudio();
-    au.src = song.mp3_url; au.currentTime = 0;
-    loaded = true;
-    au.play().catch(()=>{});
-    saveState();
-  }
-  function togglePlayPause(){
-    if(!songs.length) return;
-    if(!loaded){ playSong(songs[idx]); return; }
-    const au = ensureAudio();
-    if(au.paused){ au.play().catch(()=>{}); } else { au.pause(); }
-  }
-  function playRandom(){
-    if(!songs.length) return;
-    if(songs.length > 1){
-      let n; do{ n = Math.floor(Math.random()*songs.length); }while(n===idx);
-      idx = n;
-    } else { idx = 0; }
-    playSong(songs[idx]);
-  }
-  window.addEventListener('pagehide', function(){ saveState(); clearOwner(); });
-  window.addEventListener('beforeunload', function(){ saveState(); clearOwner(); });
-
-  (async function init(){
-    try{
-      const headers = { apikey: HJ_SB_ANON, Authorization: 'Bearer ' + HJ_SB_ANON };
-      const tracksRes = await fetch(HJ_SB_URL + '/rest/v1/playlist_tracks?select=song_slug,position&playlist_slug=eq.songwriters-picks&order=position.asc', { headers });
-      if(!tracksRes.ok) return;
-      const tracks = await tracksRes.json();
-      if(!Array.isArray(tracks) || !tracks.length) return;
-      const orderedSlugs = tracks.map(t => t.song_slug);
-      const slugList = orderedSlugs.map(s=>'"'+s+'"').join(',');
-      const url = HJ_SB_URL + '/rest/v1/songs?select=slug,title,artist,mp3_url,cover_url,lyrics_url&slug=in.(' + slugList + ')';
-      const res = await fetch(url, { headers });
-      if(!res.ok) return;
-      const raw = await res.json();
-      if(!Array.isArray(raw) || !raw.length) return;
-      const bySlug = {};
-      raw.forEach(s => bySlug[s.slug] = s);
-      songs = orderedSlugs.map(slug => bySlug[slug]).filter(Boolean);
-      if(!songs.length) return;
-
-      let resumed = false;
-      let lastSlug = null;
-      let handoff = null;
-      try{
-        const raw2 = localStorage.getItem(HJ_STATE_KEY);
-        if(raw2){
-          const st = JSON.parse(raw2);
-          if(st && st.slug) lastSlug = st.slug;
-        }
-        const rawHandoff = localStorage.getItem(HJ_HANDOFF_KEY);
-        if(rawHandoff) handoff = JSON.parse(rawHandoff);
-        if(handoff && Date.now() - Number(handoff.ts || 0) > 8000) handoff = null;
-        if(handoff && handoff.slug){
-          const foundIdx = songs.findIndex(s => s.slug === handoff.slug);
-          if(foundIdx !== -1){
-            idx = foundIdx;
-            showSong(songs[idx]);
-            const au = ensureAudio();
-            const resumeTime = handoff.currentTime || 0;
-            au.src = songs[idx].mp3_url;
-            loaded = true;
-            au.addEventListener('loadedmetadata', function onMeta(){
-              // Falls die gespeicherte Position zu nah am Songende liegt, wuerde das
-              // Anspringen dieser Stelle sofort ein 'ended' ausloesen und ungewollt zu
-              // einem zufaelligen naechsten Song weiterspringen, statt den angezeigten
-              // Song abzuspielen — in dem Fall lieber von vorn beginnen.
-              const dur = au.duration;
-              au.currentTime = (isFinite(dur) && dur > 0 && resumeTime >= dur - 1.5) ? 0 : resumeTime;
-              au.removeEventListener('loadedmetadata', onMeta);
-              if(otherPageIsPlaying()) passiveMirror = true;
-              else tryResumePlay(au);
-              try{ localStorage.removeItem(HJ_HANDOFF_KEY); }catch(e){}
-            });
-            resumed = true;
-          }
-        }
-      }catch(e){}
-      if(!resumed){
-        // Echter Neustart der App (kein Tab/keine Seite lief in den letzten Sekunden) —
-        // frischer Zufallssong statt der zuletzt gehoerten Position; wiederholt nach
-        // Moeglichkeit nicht direkt denselben Titel wie beim letzten Mal.
-        let n = Math.floor(Math.random() * songs.length);
-        if(songs.length > 1 && lastSlug){
-          const prevIdx = songs.findIndex(s => s.slug === lastSlug);
-          if(prevIdx === n) n = (n + 1) % songs.length;
-        }
-        idx = n;
-        showSong(songs[idx]);
-      }
-
-      const playBtn = document.getElementById('anspielPlayBtn');
-      if(playBtn) playBtn.addEventListener('click', function(e){
-        e.preventDefault(); e.stopPropagation();
-        togglePlayPause();
-      });
-      document.querySelectorAll('a[href="headlines.html"]').forEach(function(link){
-        link.addEventListener('click', function(){
-          if(link.target === '_blank') return;
-          writeHandoff();
-        });
-      });
-      const randomBtn = document.getElementById('anspielRandomBtn');
-      if(randomBtn) randomBtn.addEventListener('click', function(e){
-        e.preventDefault(); e.stopPropagation();
-        playRandom();
-      });
-      // Klick auf das Deck (Cover) selbst spielt/pausiert ebenfalls — 1:1 wie tlDeckCoverWrap
-      // bei hitjourney. Die beiden Buttons stoppen die Propagation, lösen also nicht zusätzlich aus.
-      const deckMini = document.getElementById('anspielDeckMini');
-      if(deckMini) deckMini.addEventListener('click', function(e){
-        e.preventDefault();
-        togglePlayPause();
-      });
-
-      // Roter Deck-Button: 1. Klick zeigt Cover, 2. Klick Lyrics, danach schliesst ein
-      // weiterer Klick (auf den Button oder irgendwo im Viewer) — 1:1 die Funktion aus hitjourney.
-      let deckViewerPhase = 0;
-      const deckViewer = document.getElementById('wxDeckViewer');
-      const deckViewerImg = document.getElementById('wxDeckViewerImg');
-      const deckViewerLabel = document.getElementById('wxDeckViewerLabel');
-      function closeDeckViewer(){
-        deckViewerPhase = 0;
-        if(deckViewer){ deckViewer.classList.remove('active'); deckViewer.setAttribute('aria-hidden','true'); }
-        if(deckViewerImg) deckViewerImg.removeAttribute('src');
-      }
-      function advanceDeckViewer(){
-        if(!currentSong) return;
-        if(deckViewerPhase === 0 && currentSong.cover_url){
-          deckViewerPhase = 1;
-          deckViewerImg.src = currentSong.cover_url;
-          deckViewerLabel.textContent = 'Cover';
-          deckViewer.classList.add('active');
-          deckViewer.setAttribute('aria-hidden','false');
-        } else if(deckViewerPhase <= 1 && currentSong.lyrics_url){
-          deckViewerPhase = 2;
-          deckViewerImg.src = currentSong.lyrics_url;
-          deckViewerLabel.textContent = 'Lyrics';
-          deckViewer.classList.add('active');
-          deckViewer.setAttribute('aria-hidden','false');
-        } else {
-          closeDeckViewer();
-        }
-      }
-      const deckSignatureBtn = document.getElementById('anspielDeckSignatureBtn');
-      if(deckSignatureBtn) deckSignatureBtn.addEventListener('click', function(e){
-        e.preventDefault(); e.stopPropagation();
-        advanceDeckViewer();
-      });
-      if(deckViewer) deckViewer.addEventListener('click', function(e){
-        e.preventDefault(); e.stopPropagation();
-        advanceDeckViewer();
-      });
-    }catch(e){ /* Netzwerk — Titel bleibt leer */ }
-  })();
-})();
-</script>
 
 </body>
 </html>
